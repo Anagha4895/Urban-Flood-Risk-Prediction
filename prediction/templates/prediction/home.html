@@ -1,0 +1,77 @@
+
+{% extends 'prediction/base.html' %}
+{% load static %}
+
+{% block title %}Home | FloodPredict{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <p class="tagline">SMART TECHNOLOGY FOR SAFER CITIES</p>
+
+        <h1>Urban Flood Risk <span>Prediction</span></h1>
+
+        <p>
+            Using Machine Learning to analyse environmental
+            conditions and predict flood occurrence.
+        </p>
+
+        <a href="{% url 'predictions' %}" class="btn">
+            <i data-lucide="activity"></i> Start Prediction
+        </a>
+    </div>
+</section>
+
+<section class="features">
+    <h2 class="icon-heading centered-heading">
+        <i data-lucide="layout-dashboard"></i>
+        Understanding Our System
+    </h2>
+
+    <div class="feature-container">
+
+        <div class="feature-card">
+            <img src="{% static 'prediction/images/urban-flood.jpg' %}"
+                 alt="Urban flooding">
+
+            <h3 class="icon-heading">
+                <i data-lucide="cloud-rain"></i>
+                Environmental Data
+            </h3>
+
+            <p>
+                Rainfall, temperature, humidity and water levels.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <img src="{% static 'prediction/images/flooded-city.jpg' %}"
+                 alt="Flooded city">
+
+            <h3 class="icon-heading">
+                <i data-lucide="brain-circuit"></i>
+                Machine Learning
+            </h3>
+
+            <p>
+                Analysing environmental data using classification.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <img src="{% static 'prediction/images/flood-warning.jpg' %}"
+                 alt="Flood warning">
+
+            <h3 class="icon-heading">
+                <i data-lucide="shield-alert"></i>
+                Flood Prediction
+            </h3>
+
+            <p>
+                Explore the predicted flood occurrence.
+            </p>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

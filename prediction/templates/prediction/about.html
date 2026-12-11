@@ -1,0 +1,62 @@
+{% extends 'prediction/base.html' %}
+
+{% block title %}About | FloodPredict{% endblock %}
+
+{% block content %}
+{% load static %}
+
+<section class="about-image">
+    <img src="{% static 'prediction/images/about-flood.jpg' %}"
+         alt="Urban flooding">
+</section>
+
+<section class="page-header">
+    <h1 class="icon-heading">
+        <i data-lucide="info"></i>
+        About Our Project
+    </h1>
+    <p>
+        Understanding and predicting urban flood occurrence using Machine Learning.
+    </p>
+</section>
+
+<section class="about-content">
+
+    <h2 class="icon-heading">
+        <i data-lucide="cloud-rain"></i>
+        What is Urban Flooding?
+    </h2>
+
+    <p>
+        Urban flooding occurs when water accumulates in cities
+        due to heavy rainfall, drainage problems, rising water
+        levels and other environmental factors.
+    </p>
+
+    <h2 class="icon-heading">
+        <i data-lucide="brain-circuit"></i>
+        About This System
+    </h2>
+
+    <p>
+        This project uses Machine Learning algorithms to analyse
+        environmental and geographical data and predict whether
+        a flood occurrence is likely according to the trained model.
+    </p>
+
+    <h2 class="icon-heading">
+        <i data-lucide="code-2"></i>
+        Technologies Used
+    </h2>
+
+    <div class="technology-list">
+        <span>Python</span>
+        <span>Machine Learning</span>
+        <span>Scikit-learn</span>
+        <span>Pandas</span>
+        <span>Django</span>
+        <span>HTML & CSS</span>
+    </div>
+
+</section>
+{% endblock %}

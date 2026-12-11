@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071b33">
+
+    <title>{% block title %}Urban Flood Prediction{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'prediction/css/style.css' %}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a class="logo" href="{% url 'home' %}" aria-label="FloodPredict home">
+
+        <span class="logo-mark">
+            <i data-lucide="waves"></i>
+        </span>
+
+        <span>
+            Flood<span class="logo-accent">Predict</span>
+        </span>
+
+    </a>
+
+    <div class="nav-links">
+
+        <a href="{% url 'home' %}">
+            <i data-lucide="house"></i>
+            <span>Home</span>
+        </a>
+
+        <a href="{% url 'about' %}">
+            <i data-lucide="info"></i>
+            <span>About</span>
+        </a>
+
+        <a href="{% url 'predictions' %}">
+            <i data-lucide="cloud-rain"></i>
+            <span>Predictions</span>
+        </a>
+
+        <a href="{% url 'history' %}">
+            <i data-lucide="history"></i>
+            <span>History</span>
+        </a>
+
+    </div>
+
+</nav>
+
+<main>
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+
+<footer class="site-footer">
+
+    <div class="footer-brand">
+
+        <span class="footer-icon">
+            <i data-lucide="waves"></i>
+        </span>
+
+        <strong>FloodPredict</strong>
+
+    </div>
+
+    <p>Urban Flood Risk Prediction System</p>
+
+    <p class="footer-note">
+        A machine learning-based academic project · Experimental predictions only
+    </p>
+
+</footer>
+
+<script>
+    if (window.lucide) {
+        window.lucide.createIcons();
+    }
+</script>
+
+</body>
+</html>

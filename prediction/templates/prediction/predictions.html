@@ -1,0 +1,181 @@
+{% extends 'prediction/base.html' %}
+
+{% block title %}Predictions | FloodPredict{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <h1 class="icon-heading">
+        <i data-lucide="cloud-rain"></i>
+        Urban Flood Prediction
+    </h1>
+    <p>Enter environmental and geographical details below.</p>
+</section>
+
+<section class="prediction-container">
+
+    <h2 class="icon-heading">
+        <i data-lucide="clipboard-list"></i>
+        Environmental Information
+    </h2>
+
+    {% if success %}
+    <div class="success-message">
+        <i data-lucide="check-circle"></i>
+        Your prediction details have been saved successfully!
+    </div>
+    {% endif %}
+
+    <p class="form-description">
+        Provide the details to test the Machine Learning model.
+    </p>
+
+    {% load static %}
+
+    <div class="prediction-banner">
+        <img src="{% static 'prediction/images/prediction-river.jpg' %}"
+             alt="River and flood risk">
+
+        <div class="banner-text">
+            <h2>
+                <i data-lucide="waves"></i>
+                Urban Flood Risk Prediction
+            </h2>
+            <p>Analyze environmental conditions using Machine Learning.</p>
+        </div>
+    </div>
+
+    <form method="POST" action="{% url 'predictions' %}">
+        {% csrf_token %}
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label><i data-lucide="map-pin"></i> Latitude</label>
+                <input type="number" step="any" name="latitude"
+                       placeholder="Example: 8.5241" required>
+            </div>
+
+            <div class="form-group">
+                <label><i data-lucide="map-pin"></i> Longitude</label>
+                <input type="number" step="any" name="longitude"
+                       placeholder="Example: 76.9366" required>
+            </div>
+
+            <div class="form-group">
+                <label><i data-lucide="cloud-rain"></i> Rainfall (mm)</label>
+                <input type="number" step="any" name="rainfall" required>
+            </div>
+
+            <div class="form-group">
+                <label><i data-lucide="thermometer"></i> Temperature (°C)</label>
+                <input type="number" step="any" name="temperature" required>
+            </div>
+
+            <div class="form-group">
+                <label><i data-lucide="droplets"></i> Humidity (%)</label>
+                <input type="number" step="any" name="humidity"
+                       min="0" max="100" required>
+            </div>
+
+            <div class="form-group">
+                <label><i data-lucide="waves"></i> River Discharge (m³/s)</label>
+                <input type="number" step="any" name="river_discharge" required>
+            </div>
+
+            <div class="form-group">
+                <label><i data-lucide="gauge"></i> Water Level (m)</label>
+                <input type="number" step="any" name="water_level" required>
+            </div>
+
+            <div class="form-group">
+                <label><i data-lucide="mountain"></i> Elevation (m)</label>
+                <input type="number" step="any" name="elevation" required>
+            </div>
+
+            <div class="form-group">
+                <label><i data-lucide="users"></i> Population Density</label>
+                <input type="number" step="any" name="population_density" required>
+            </div>
+
+            <div class="form-group">
+                <label><i data-lucide="building-2"></i> Infrastructure</label>
+                <select name="infrastructure" required>
+                    <option value="">Select</option>
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><i data-lucide="history"></i> Historical Floods</label>
+                <select name="historical_floods" required>
+                    <option value="">Select</option>
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><i data-lucide="trees"></i> Land Cover</label>
+                <select name="land_cover" required>
+                    <option value="">Select Land Cover</option>
+                    <option value="0">Agricultural</option>
+                    <option value="1">Desert</option>
+                    <option value="2">Forest</option>
+                    <option value="3">Urban</option>
+                    <option value="4">Water Body</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><i data-lucide="layers"></i> Soil Type</label>
+                <select name="soil_type" required>
+                    <option value="">Select Soil Type</option>
+                    <option value="0">Clay</option>
+                    <option value="1">Loam</option>
+                    <option value="2">Peat</option>
+                    <option value="3">Sandy</option>
+                    <option value="4">Silt</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" class="predict-btn">
+            <i data-lucide="activity"></i>
+            Predict Flood Risk
+        </button>
+
+    </form>
+
+   {% if success %}
+<div class="result-box">
+    <h2 class="icon-heading centered-heading">
+        <i data-lucide="brain-circuit"></i>
+        Prediction Result
+    </h2>
+
+    {% if prediction_value == 1 %}
+        <h3 class="flood-result">{{ result }}</h3>
+    {% elif prediction_value == 0 %}
+        <h3 class="safe-result">{{ result }}</h3>
+    {% endif %}
+
+    <p>Your submitted details have been saved successfully.</p>
+</div>
+
+    {% endif %}
+
+    {% if error %}
+    <p class="error-message">{{ error }}</p>
+    {% endif %}
+
+    <p class="notice">
+        This is an educational Machine Learning project.
+        Predictions are experimental and are not official flood warnings.
+    </p>
+
+</section>
+
+{% endblock %}
